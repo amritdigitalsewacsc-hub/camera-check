@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Amrit Digital - Live Camera Receiver</title>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <style>
+        body { font-family: Arial; text-align: center; background: #f4f4f4; }
+        video { width: 80%; max-width: 600px; border: 5px solid #333; border-radius: 10px; margin-top: 20px; background: #000; }
+        .status { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h2>Amrit Digital Skills - Live Receiver</h2>
+    <p>Apni ID Customer ko dein: <span id="my-id" style="font-size: 24px; color: blue;">Loading...</span></p>
+    <div id="status" class="status">Waiting for Customer...</div>
+    
+    <video id="remoteVideo" autoplay playsinline></video>
+
+    <script>
+        const peer = new Peer(); // Random ID generate hogi
+
+        peer.on('open', (id) => {
+            document.getElementById('my-id').innerText = id;
+        });
+
+        peer.on('call', (call) => {
+            call.answer(); // Call uthayi bina camera bheje (sirf receive karne ke liye)
+            call.on('stream', (remoteStream) => {
+                document.getElementById('remoteVideo').srcObject = remoteStream;
+                document.getElementById('status').innerText = "Customer Connected!";
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Customer Camera</title>
+    <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body style="text-align: center; padding: 20px;">
+    <h3>Connect to Shop</h3>
+    <input type="text" id="adminId" placeholder="Enter Shop ID" style="padding: 10px; width: 80%;"><br><br>
+    <button id="startBtn" style="padding: 15px 30px; background: orange; border: none; font-weight: bold;">START CAMERA</button>
+    
+    <video id="localVideo" autoplay muted playsinline style="width: 100%; margin-top: 20px;"></video>
+
+    <script>
+        const peer = new Peer();
+
+        document.getElementById('startBtn').addEventListener('click', async () => {
+            const adminId = document.getElementById('adminId').value;
+            if(!adminId) return alert("Please enter ID");
+
+            const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+            document.getElementById('localVideo').srcObject = stream;
+
+            const call = peer.call(adminId, stream);
+            alert("Connecting to Shop...");
+        });
+    </script>
+</body>
+</html>
